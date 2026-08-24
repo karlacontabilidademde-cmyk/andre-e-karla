@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f5e9">
+  <title>André & Karla — Convite</title>
+  <style>
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #f4f5e9;
+    }
+    body {
+      overflow-x: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .pagina {
+      width: 100%;
+      height: 100svh;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow: hidden;
+    }
+
+    .arte {
+      position: relative;
+      height: 100%;
+      width: min(100vw, 56.25vh);
+      aspect-ratio: 9 / 16;
+      flex: 0 0 auto;
+    }
+
+    .arte > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Área invisível sobre o selo: clique/toque abre a segunda página. */
+    .selo-link {
+      position: absolute;
+      left: 35%;
+      top: 33.5%;
+      width: 31%;
+      height: 14%;
+      display: block;
+      border-radius: 50%;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    .selo-link:focus-visible {
+      box-shadow: 0 0 0 4px rgba(67, 37, 100, .35);
+    }
+
+    .voltar {
+      position: absolute;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 5;
+      color: #4c3215;
+      text-decoration: none;
+      font-size: 15px;
+      letter-spacing: .04em;
+      background: rgba(250, 248, 238, .82);
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+      backdrop-filter: blur(4px);
+    }
+
+    @media (min-width: 700px) {
+      .voltar { font-size: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Página 1: capa -->
+  <main id="inicio" class="pagina" aria-label="Capa do convite">
+    <div class="arte">
+      <img src="capa.png" alt="Capa do convite de André e Karla">
+      <a
+        class="selo-link"
+        href="#informacoes"
+        aria-label="Abrir o convite e ver as informações"
+        title="Clique no selo para abrir"
+      ></a>
+    </div>
+  </main>
+
+  <!-- Página 2: informações -->
+  <section id="informacoes" class="pagina" aria-label="Informações do convite">
+    <div class="arte">
+      <img src="convite.jpeg" alt="Informações do casamento de André e Karla">
+      <a class="voltar" href="#inicio" aria-label="Voltar para a capa">Voltar à capa</a>
+    </div>
+  </section>
+</body>
+</html>
